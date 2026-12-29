@@ -1,0 +1,437 @@
+ 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वीरसिंहपुर सरैया - हमारा गाँव</title>
+<style>
+:root{--g:#075b3b;--d:#043d29;--gold:#f3b52b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f7f4;color:#24352b;font-family:Arial,sans-serif}
+header{background:var(--g);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0}
+nav{background:var(--d);padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;position:sticky;top:0;z-index:100}
+nav a{color:white;text-decoration:none;padding:10px 12px;border-radius:5px;font-weight:bold;font-size:14px}
+nav a:hover{background:#167b4e}
+.solar-link{background:var(--gold);color:#222}
+.admin-link{background:#b52b2b}
+.hero{min-height:380px;padding:65px 20px;text-align:center;color:white;background:linear-gradient(#0008,#0008),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400') center/cover;display:flex;align-items:center;justify-content:center}
+.hero h2{font-size:40px;margin:0 0 12px}
+.hero p{font-size:19px}
+section{padding:40px 6%;scroll-margin-top:75px}
+.heading{text-align:center;color:var(--g);font-size:28px;margin:0 0 25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card h3{color:var(--g);margin-top:0}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.person{text-align:center}
+.avatar{width:130px;height:130px;border-radius:50%;background:#e0eee4;display:flex;align-items:center;justify-content:center;margin:auto;font-size:55px}
+.banner{background:#e5f1e8;border-left:5px solid var(--g);padding:22px;border-radius:8px}
+.solarBox{background:#fff2d3;border:2px solid #e6ad2e;border-radius:14px;padding:25px}
+.solarBox h2{color:#925800;text-align:center}
+.btn{background:var(--g);color:white;border:0;border-radius:6px;padding:12px 18px;display:inline-block;text-decoration:none;cursor:pointer;font-weight:bold;margin:4px}
+.gold{background:var(--gold);color:#222}
+.red{background:#b52b2b}
+input,textarea,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:6px;margin:7px 0 14px;font-size:15px}
+label{font-weight:bold}
+.notice{background:white;border-left:4px solid var(--g);padding:15px;margin:12px 0;border-radius:7px}
+footer{background:var(--d);color:white;text-align:center;padding:28px}
+#adminLogin,#adminDashboard{display:none;position:fixed;inset:0;background:#000b;z-index:9999;overflow:auto;padding:12px}
+.adminBox{background:white;color:#222;max-width:800px;margin:20px auto;padding:23px;border-radius:12px}
+.adminBox h2,.adminBox h3{color:var(--g)}
+.close{float:right;background:#b52b2b;color:white;border:0;padding:10px;border-radius:5px;cursor:pointer}
+.tab{border-top:2px solid #e2e2e2;margin-top:22px;padding-top:15px}
+.adminPhoto{display:inline-block;width:145px;margin:5px;vertical-align:top}
+.adminPhoto img{width:100%;height:100px;object-fit:cover;border-radius:7px}
+.small{font-size:13px;color:#666}
+@media(max-width:600px){.hero h2{font-size:29px}header{justify-content:center;text-align:center}section{padding:30px 5%}nav a{font-size:12px;padding:8px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h1>🌳 वीरसिंहपुर सरैया</h1>
+  <p>हमारा गाँव – हमारी पहचान</p>
+ </div>
+ <button class="btn gold" onclick="openAdmin()">🔐 Admin Panel</button>
+</header>
+
+<nav>
+ <a href="#home">होम</a>
+ <a href="#about">गाँव परिचय</a>
+ <a href="#panchayat">ग्राम पंचायत</a>
+ <a href="#sansad">पूर्व सांसद</a>
+ <a href="#facilities">सुविधाएँ</a>
+ <a href="#gallery">फोटो गैलरी</a>
+ <a href="#news">समाचार</a>
+ <a href="#solar" class="solar-link">☀️ SOLAR ENQUIRY</a>
+ <a href="#contact">संपर्क</a>
+ <a href="javascript:void(0)" onclick="openAdmin()" class="admin-link">Admin Login</a>
+</nav>
+
+<div class="hero" id="home">
+ <div>
+  <h2>आपका अपना गाँव</h2>
+  <p>स्वागत है वीरसिंहपुर सरैया की वेबसाइट पर</p>
+  <a href="#about" class="btn gold">गाँव के बारे में जानें</a>
+  <a href="#panchayat" class="btn">ग्राम पंचायत देखें</a>
+ </div>
+</div>
+
+<section id="about">
+ <h2 class="heading">हमारे गाँव के बारे में</h2>
+ <div class="banner">
+  <h3>वीरसिंहपुर सरैया</h3>
+  <p>यह वेबसाइट हमारे गाँव की पहचान, पंचायत, शिक्षा, स्वास्थ्य, समाचार और जनसुविधाओं की जानकारी साझा करने के लिए बनाई गई है।</p>
+  <p><b>गाँव:</b> वीरसिंहपुर सरैया</p>
+  <p><b>जिला:</b> अम्बेडकर नगर, उत्तर प्रदेश</p>
+ </div>
+</section>
+
+<section id="panchayat">
+ <h2 class="heading">🏛️ ग्राम पंचायत की जानकारी</h2>
+ <div class="grid">
+  <div class="card person">
+   <div class="avatar">👤</div>
+   <h3 id="publicPradhan">श्री विजय सिंह</h3>
+   <p>ग्राम प्रधान</p>
+  </div>
+  <div class="card">
+   <h3>ग्राम पंचायत परिचय</h3>
+   <p id="publicPanchayatInfo">गाँव के विकास, स्वच्छता, सड़क, पानी और जनसुविधाओं से जुड़ी जानकारी।</p>
+  </div>
+ </div>
+ <h3 style="color:#075b3b;margin-top:25px">पंचायत सदस्य</h3>
+ <div class="grid" id="publicMembers"></div>
+</section>
+
+<section id="sansad">
+ <h2 class="heading">हमारे क्षेत्र के पूर्व सांसद</h2>
+ <div class="grid">
+  <div class="card person">
+   <div class="avatar">👤</div>
+   <h3>डॉ. हरिओम पांडेय जी</h3>
+   <p><b>पूर्व सांसद</b></p>
+   <p>अम्बेडकर नगर, उत्तर प्रदेश</p>
+  </div>
+ </div>
+</section>
+
+<section id="facilities">
+ <h2 class="heading">गाँव की प्रमुख सुविधाएँ</h2>
+ <div class="grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700" alt="विद्यालय">
+   <h3>सरकारी विद्यालय</h3>
+   <p>गाँव की शिक्षा व्यवस्था।</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=700" alt="कॉलेज">
+   <h3>स्कूल एवं कॉलेज</h3>
+   <p>शिक्षा से संबंधित जानकारी।</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=700" alt="अस्पताल">
+   <h3>राम पांडेय हॉस्पिटल</h3>
+   <p>स्वास्थ्य सुविधा से संबंधित जानकारी।</p>
+  </div>
+ </div>
+ <p class="small">ये उदाहरण के चित्र हैं, वास्तविक गाँव के फोटो नहीं। वास्तविक फोटो Admin Panel से अपलोड करें।</p>
+</section>
+
+<section id="gallery">
+ <h2 class="heading">📸 गाँव की फोटो गैलरी</h2>
+ <div class="grid" id="galleryList"></div>
+</section>
+
+<section id="news">
+ <h2 class="heading">📰 गाँव के समाचार और सूचनाएँ</h2>
+ <div id="newsList"></div>
+</section>
+
+<!-- SOLAR: केवल एक सेक्शन -->
+<section id="solar">
+ <div class="solarBox">
+  <h2>☀️ Ayodhya Solar Solution</h2>
+  <h3 style="text-align:center">मालिक: श्री आज़ाद वर्मा</h3>
+  <p style="text-align:center">घर, दुकान और खेत के लिए Solar Panel लगवाने की जानकारी और Enquiry करें।</p>
+  <p style="text-align:center"><b>WhatsApp: 9914060996</b></p>
+  <form onsubmit="sendSolar(event)">
+   <label>आपका नाम</label>
+   <input id="solarName" required placeholder="अपना नाम">
+   <label>मोबाइल नंबर</label>
+   <input id="solarPhone" required type="tel" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+   <label>आपका पता</label>
+   <input id="solarAddress" required placeholder="गाँव और पता">
+   <label>Solar की जरूरत</label>
+   <select id="solarType">
+    <option>घर के लिए Solar</option>
+    <option>दुकान के लिए Solar</option>
+    <option>खेत / कृषि के लिए Solar</option>
+    <option>अन्य</option>
+   </select>
+   <label>अतिरिक्त जानकारी</label>
+   <textarea id="solarMessage" placeholder="अपनी जरूरत लिखें"></textarea>
+   <button type="submit" class="btn gold">WhatsApp पर Enquiry भेजें</button>
+  </form>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="heading">संपर्क करें</h2>
+ <div class="card" style="text-align:center">
+  <h3>Gaurav Singh</h3>
+  <p>मोबाइल: 8840860998</p>
+  <a class="btn" href="tel:8840860998">कॉल करें</a>
+  <a class="btn" href="https://wa.me/918840860998">WhatsApp</a>
+ </div>
+</section>
+
+<footer>
+ <h3>🌳 वीरसिंहपुर सरैया</h3>
+ <p>हमारा गाँव – हमारी पहचान</p>
+ <p>Gaurav Singh | 8840860998</p>
+ <button class="btn gold" onclick="openAdmin()">Admin Login</button>
+</footer>
+
+<!-- LOGIN -->
+<div id="adminLogin">
+ <div class="adminBox" style="max-width:420px">
+  <button class="close" onclick="closeAdmin()">✕ बंद करें</button>
+  <h2>🔐 Admin Login</h2>
+  <form onsubmit="loginAdmin(event)">
+   <label>Admin Password</label>
+   <input id="adminPassword" type="password" placeholder="पासवर्ड डालें" required>
+   <button class="btn" type="submit">Login करें</button>
+  </form>
+  <p id="loginError" style="color:red"></p>
+ </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard">
+ <div class="adminBox">
+  <button class="close" onclick="closeAdmin()">✕ बंद करें</button>
+  <h2>⚙️ Village Admin Dashboard</h2>
+  <p>वीरसिंहपुर सरैया वेबसाइट प्रबंधन</p>
+
+  <!-- PANCHAYAT EDIT -->
+  <div class="tab">
+   <h3>🏛️ ग्राम पंचायत की जानकारी जोड़ें / बदलें</h3>
+   <label>ग्राम प्रधान का नाम</label>
+   <input id="editPradhan" placeholder="श्री विजय सिंह">
+   <label>पंचायत का परिचय</label>
+   <textarea id="editPanchayatInfo" placeholder="पंचायत की जानकारी लिखें"></textarea>
+   <button class="btn" onclick="savePanchayat()">पंचायत जानकारी Save करें</button>
+   <hr>
+   <h3>पंचायत सदस्य जोड़ें</h3>
+   <label>सदस्य का नाम</label>
+   <input id="memberName" placeholder="सदस्य का नाम">
+   <label>पद / जिम्मेदारी</label>
+   <input id="memberRole" placeholder="जैसे पंचायत सदस्य">
+   <button class="btn" onclick="addMember()">सदस्य जोड़ें</button>
+   <div id="adminMembers"></div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="tab">
+   <h3>📰 गाँव का समाचार जोड़ें</h3>
+   <input id="newsTitle" placeholder="समाचार का शीर्षक">
+   <textarea id="newsDetail" placeholder="समाचार की पूरी जानकारी"></textarea>
+   <button class="btn" onclick="addNews()">समाचार प्रकाशित करें</button>
+   <div id="adminNews"></div>
+  </div>
+
+  <!-- PHOTOS -->
+  <div class="tab">
+   <h3>📸 फोटो अपलोड करें</h3>
+   <input id="photoInput" type="file" accept="image/*">
+   <button class="btn" onclick="addPhoto()">फोटो अपलोड करें</button>
+   <div id="adminPhotos"></div>
+  </div>
+
+  <div class="tab">
+   <h3>📋 वेबसाइट की जानकारी</h3>
+   <p>पूर्व सांसद: डॉ. हरिओम पांडेय जी</p>
+   <p>Solar कंपनी: Ayodhya Solar Solution</p>
+   <p>Solar मालिक: आज़ाद वर्मा</p>
+   <p>Solar WhatsApp: 9914060996</p>
+   <p>वेबसाइट संपर्क: Gaurav Singh – 8840860998</p>
+  </div>
+
+  <button class="btn red" onclick="logoutAdmin()">Logout</button>
+ </div>
+</div>
+
+<script>
+const PASSWORD="Village@2026";
+
+function data(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}
+ catch(e){return []}
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function openAdmin(){
+ document.getElementById("adminLogin").style.display="block";
+ document.getElementById("adminDashboard").style.display="none";
+ document.getElementById("adminPassword").value="";
+ document.getElementById("loginError").textContent="";
+}
+function closeAdmin(){
+ document.getElementById("adminLogin").style.display="none";
+ document.getElementById("adminDashboard").style.display="none";
+}
+function loginAdmin(e){
+ e.preventDefault();
+ if(document.getElementById("adminPassword").value===PASSWORD){
+  document.getElementById("adminLogin").style.display="none";
+  document.getElementById("adminDashboard").style.display="block";
+  loadAdmin();
+ }else{
+  document.getElementById("loginError").textContent="गलत पासवर्ड!";
+ }
+}
+function logoutAdmin(){closeAdmin();}
+
+function savePanchayat(){
+ const p={
+  pradhan:document.getElementById("editPradhan").value.trim(),
+  info:document.getElementById("editPanchayatInfo").value.trim()
+ };
+ if(!p.pradhan){alert("प्रधान का नाम लिखें।");return;}
+ localStorage.setItem("villagePanchayat",JSON.stringify(p));
+ renderPanchayat();
+ alert("ग्राम पंचायत की जानकारी सेव हो गई।");
+}
+function getPanchayat(){
+ try{
+  return JSON.parse(localStorage.getItem("villagePanchayat"))||
+  {pradhan:"श्री विजय सिंह",info:"गाँव के विकास, स्वच्छता, सड़क, पानी और जनसुविधाओं से जुड़ी जानकारी।"};
+ }catch(e){return {pradhan:"श्री विजय सिंह",info:"ग्राम पंचायत की जानकारी।"};}
+}
+function renderPanchayat(){
+ const p=getPanchayat();
+ document.getElementById("publicPradhan").textContent=p.pradhan;
+ document.getElementById("publicPanchayatInfo").textContent=p.info;
+ const members=data("villageMembers");
+ document.getElementById("publicMembers").innerHTML=members.map(m=>
+ '<div class="card person"><div class="avatar">👤</div><h3>'+safe(m.name)+'</h3><p>'+safe(m.role)+'</p></div>'
+ ).join("")||'<div class="card">पंचायत सदस्यों की जानकारी जल्द जोड़ी जाएगी।</div>';
+ document.getElementById("editPradhan").value=p.pradhan;
+ document.getElementById("editPanchayatInfo").value=p.info;
+ renderMembersAdmin();
+}
+function addMember(){
+ const name=document.getElementById("memberName").value.trim();
+ const role=document.getElementById("memberRole").value.trim();
+ if(!name){alert("सदस्य का नाम लिखें।");return;}
+ const members=data("villageMembers");
+ members.push({name,role:role||"पंचायत सदस्य"});
+ localStorage.setItem("villageMembers",JSON.stringify(members));
+ document.getElementById("memberName").value="";
+ document.getElementById("memberRole").value="";
+ renderPanchayat();
+}
+function deleteMember(i){
+ if(!confirm("सदस्य हटाना चाहते हैं?"))return;
+ const members=data("villageMembers");
+ members.splice(i,1);
+ localStorage.setItem("villageMembers",JSON.stringify(members));
+ renderPanchayat();
+}
+function renderMembersAdmin(){
+ const members=data("villageMembers");
+ document.getElementById("adminMembers").innerHTML=members.map((m,i)=>
+ '<div class="notice"><b>'+safe(m.name)+'</b> - '+safe(m.role)+
+ ' <button class="btn red" onclick="deleteMember('+i+')">हटाएँ</button></div>'
+ ).join("")||"अभी कोई सदस्य नहीं जोड़ा गया।";
+}
+
+function addNews(){
+ const title=document.getElementById("newsTitle").value.trim();
+ const detail=document.getElementById("newsDetail").value.trim();
+ if(!title||!detail){alert("शीर्षक और जानकारी भरें।");return;}
+ const list=data("villageNews");
+ list.unshift({title,detail,date:new Date().toLocaleDateString("hi-IN")});
+ localStorage.setItem("villageNews",JSON.stringify(list));
+ document.getElementById("newsTitle").value="";
+ document.getElementById("newsDetail").value="";
+ renderNews();
+ alert("समाचार जोड़ दिया गया।");
+}
+function deleteNews(i){
+ if(!confirm("समाचार हटाना चाहते हैं?"))return;
+ const list=data("villageNews");list.splice(i,1);
+ localStorage.setItem("villageNews",JSON.stringify(list));renderNews();
+}
+function renderNews(){
+ const list=data("villageNews");
+ const html=list.map((n,i)=>
+ '<div class="notice"><b>'+safe(n.title)+'</b><p>'+safe(n.detail)+'</p><small>'+safe(n.date)+'</small><br><button class="btn red" onclick="deleteNews('+i+')">Delete</button></div>'
+ ).join("");
+ document.getElementById("newsList").innerHTML=html||'<div class="card">अभी कोई समाचार नहीं है।</div>';
+ document.getElementById("adminNews").innerHTML=html||"कोई समाचार नहीं।";
+}
+
+function addPhoto(){
+ const file=document.getElementById("photoInput").files[0];
+ if(!file){alert("पहले फोटो चुनें।");return;}
+ if(!file.type.startsWith("image/")){alert("Image फाइल चुनें।");return;}
+ if(file.size>1000000){alert("1 MB से छोटी फोटो चुनें।");return;}
+ const reader=new FileReader();
+ reader.onload=function(){
+  const photos=data("villagePhotos");photos.unshift(reader.result);
+  try{
+   localStorage.setItem("villagePhotos",JSON.stringify(photos));
+   document.getElementById("photoInput").value="";
+   renderPhotos();alert("फोटो अपलोड हो गई।");
+  }catch(e){alert("Browser storage भर गया है। छोटी फोटो चुनें।");}
+ };
+ reader.readAsDataURL(file);
+}
+function deletePhoto(i){
+ if(!confirm("फोटो हटाना चाहते हैं?"))return;
+ const photos=data("villagePhotos");photos.splice(i,1);
+ localStorage.setItem("villagePhotos",JSON.stringify(photos));renderPhotos();
+}
+function renderPhotos(){
+ const photos=data("villagePhotos");
+ document.getElementById("galleryList").innerHTML=photos.map(p=>
+ '<div class="card"><img src="'+p+'" alt="गाँव की फोटो"></div>'
+ ).join("")||'<div class="card">अभी कोई फोटो अपलोड नहीं है।</div>';
+ document.getElementById("adminPhotos").innerHTML=photos.map((p,i)=>
+ '<div class="adminPhoto"><img src="'+p+'" alt="फोटो"><button class="btn red" onclick="deletePhoto('+i+')">Delete</button></div>'
+ ).join("")||"अभी कोई फोटो नहीं है।";
+}
+function loadAdmin(){renderPanchayat();renderNews();renderPhotos();}
+
+function sendSolar(e){
+ e.preventDefault();
+ const name=document.getElementById("solarName").value.trim();
+ const phone=document.getElementById("solarPhone").value.trim();
+ const address=document.getElementById("solarAddress").value.trim();
+ const type=document.getElementById("solarType").value;
+ const msg=document.getElementById("solarMessage").value.trim();
+ const text="Namaste Ayodhya Solar Solution, mujhe Solar ki jankari chahiye.%0A"+
+ "Naam: "+encodeURIComponent(name)+"%0A"+
+ "Mobile: "+encodeURIComponent(phone)+"%0A"+
+ "Pata: "+encodeURIComponent(address)+"%0A"+
+ "Requirement: "+encodeURIComponent(type)+"%0A"+
+ "Message: "+encodeURIComponent(msg);
+ window.open("https://wa.me/919914060996?text="+text,"_blank");
+}
+
+renderPanchayat();
+renderNews();
+renderPhotos();
+</script>
+</body>
+</html>
